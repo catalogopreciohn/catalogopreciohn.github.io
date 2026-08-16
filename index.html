@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Catálogo de equipos</title>
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+</head>
+
+<body>
+
+<header class="hero">
+
+  <div class="container">
+
+    <span class="eyebrow">
+      LISTADO DE PRECIOS
+    </span>
+
+    <h1>
+      Catálogo de<br>equipos
+    </h1>
+
+    <p>
+      Consulta nuestros modelos y precios disponibles.
+    </p>
+
+    <div class="search-wrapper">
+
+      <span class="search-icon">
+        ⌕
+      </span>
+
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Buscar modelo..."
+        autocomplete="off"
+      >
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<main class="container">
+
+
+  <!-- MARCAS -->
+
+  <section class="filters-section">
+
+    <div
+      class="brand-tabs"
+      id="brandTabs"
+    >
+
+      <button
+        class="brand-tab active"
+        data-brand="Todos"
+      >
+        Todos
+      </button>
+
+      <button
+        class="brand-tab"
+        data-brand="Apple"
+      >
+        iPhone
+      </button>
+
+      <button
+        class="brand-tab"
+        data-brand="Samsung"
+      >
+        Samsung
+      </button>
+
+      <button
+        class="brand-tab"
+        data-brand="Google"
+      >
+        Google Pixel
+      </button>
+
+    </div>
+
+
+    <!-- TIPO -->
+
+    <div
+      class="secondary-filters"
+      id="secondaryFilters"
+    >
+
+      <button
+        class="filter-btn active"
+        data-type="Todos"
+      >
+        Todos
+      </button>
+
+      <button
+        class="filter-btn"
+        data-type="Normal"
+      >
+        Normal
+      </button>
+
+      <button
+        class="filter-btn"
+        data-type="Plus"
+      >
+        Plus
+      </button>
+
+      <button
+        class="filter-btn"
+        data-type="Pro"
+      >
+        Pro
+      </button>
+
+      <button
+        class="filter-btn"
+        data-type="Pro Max"
+      >
+        Pro Max
+      </button>
+
+      <button
+        class="filter-btn"
+        data-type="Ultra"
+      >
+        Ultra
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- INFORMACIÓN -->
+
+  <section class="catalog-info">
+
+    <div>
+
+      <h2 id="catalogTitle">
+        Todos los equipos
+      </h2>
+
+      <p id="productCount">
+        0 equipos encontrados
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- PRODUCTOS -->
+
+  <section
+    class="products-grid"
+    id="productsGrid"
+  >
+  </section>
+
+
+  <!-- SIN RESULTADOS -->
+
+  <section
+    class="empty-state"
+    id="emptyState"
+  >
+
+    <div class="empty-icon">
+      ⌕
+    </div>
+
+    <h3>
+      No encontramos equipos
+    </h3>
+
+    <p>
+      Prueba buscando otro modelo o cambia los filtros.
+    </p>
+
+  </section>
+
+</main>
+
+
+<footer>
+
+  <div class="container">
+
+    <p>
+      Precios sujetos a disponibilidad.
+    </p>
+
+  </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
