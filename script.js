@@ -4,7 +4,10 @@ PRODUCTOS
 
 const products = [
 
-  /* IPHONE 8 */
+
+  /* =================================
+  IPHONE 8
+  ================================= */
 
   {
     brand: "Apple",
@@ -34,7 +37,9 @@ const products = [
   },
 
 
-  /* IPHONE 11 */
+  /* =================================
+  IPHONE 11
+  ================================= */
 
   {
     brand: "Apple",
@@ -91,7 +96,9 @@ const products = [
   },
 
 
-  /* IPHONE 12 */
+  /* =================================
+  IPHONE 12
+  ================================= */
 
   {
     brand: "Apple",
@@ -166,7 +173,9 @@ const products = [
   },
 
 
-  /* IPHONE 13 */
+  /* =================================
+  IPHONE 13
+  ================================= */
 
   {
     brand: "Apple",
@@ -241,7 +250,9 @@ const products = [
   },
 
 
-  /* IPHONE 14 */
+  /* =================================
+  IPHONE 14
+  ================================= */
 
   {
     brand: "Apple",
@@ -343,7 +354,9 @@ const products = [
   },
 
 
-  /* IPHONE 15 */
+  /* =================================
+  IPHONE 15
+  ================================= */
 
   {
     brand: "Apple",
@@ -409,7 +422,9 @@ const products = [
   },
 
 
-  /* IPHONE 16 */
+  /* =================================
+  IPHONE 16
+  ================================= */
 
   {
     brand: "Apple",
@@ -502,7 +517,9 @@ const products = [
   },
 
 
-  /* IPHONE 17 */
+  /* =================================
+  IPHONE 17
+  ================================= */
 
   {
     brand: "Apple",
@@ -541,7 +558,9 @@ const products = [
   },
 
 
-  /* SAMSUNG */
+  /* =================================
+  SAMSUNG
+  ================================= */
 
   {
     brand: "Samsung",
@@ -733,7 +752,9 @@ const products = [
   },
 
 
-  /* GOOGLE */
+  /* =================================
+  GOOGLE PIXEL
+  ================================= */
 
   {
     brand: "Google",
@@ -782,7 +803,7 @@ const searchInput =
   document.getElementById("searchInput");
 
 const searchWrapper =
-  document.querySelector(".search-wrapper");
+  document.getElementById("searchWrapper");
 
 const searchSuggestions =
   document.getElementById("searchSuggestions");
@@ -799,26 +820,26 @@ const storageFilter =
 const sortFilter =
   document.getElementById("sortFilter");
 
-const productCount =
-  document.getElementById("productCount");
+const gridViewBtn =
+  document.getElementById("gridViewBtn");
 
-const catalogTitle =
-  document.getElementById("catalogTitle");
+const listViewBtn =
+  document.getElementById("listViewBtn");
+
+const shareBtn =
+  document.getElementById("shareBtn");
+
+const clearAllFilters =
+  document.getElementById("clearAllFilters");
 
 const breadcrumb =
   document.getElementById("breadcrumb");
 
-const emptyState =
-  document.getElementById("emptyState");
+const catalogTitle =
+  document.getElementById("catalogTitle");
 
-const emptyTitle =
-  document.getElementById("emptyTitle");
-
-const emptyMessage =
-  document.getElementById("emptyMessage");
-
-const resetBtn =
-  document.getElementById("resetBtn");
+const productCount =
+  document.getElementById("productCount");
 
 const smartMessage =
   document.getElementById("smartMessage");
@@ -832,17 +853,17 @@ const smartText =
 const smartAction =
   document.getElementById("smartAction");
 
-const clearAllFilters =
-  document.getElementById("clearAllFilters");
+const emptyState =
+  document.getElementById("emptyState");
 
-const gridViewBtn =
-  document.getElementById("gridViewBtn");
+const emptyTitle =
+  document.getElementById("emptyTitle");
 
-const listViewBtn =
-  document.getElementById("listViewBtn");
+const emptyMessage =
+  document.getElementById("emptyMessage");
 
-const shareBtn =
-  document.getElementById("shareBtn");
+const resetBtn =
+  document.getElementById("resetBtn");
 
 const backToTop =
   document.getElementById("backToTop");
@@ -879,13 +900,15 @@ let searchTerm =
 let suggestedBrand =
   null;
 
-let renderTimer;
+let renderTimer =
+  null;
 
-let toastTimer;
+let toastTimer =
+  null;
 
 
 /* =================================
-NOMBRES
+CONFIGURACIÓN
 ================================= */
 
 const brandNames = {
@@ -935,7 +958,9 @@ function formatPrice(price) {
 
 function normalizeText(text) {
 
-  return String(text || "")
+  return String(
+    text || ""
+  )
 
     .toLowerCase()
 
@@ -954,7 +979,9 @@ function normalizeText(text) {
 }
 
 
-function getSearchableText(product) {
+function searchableProduct(
+  product
+) {
 
   return normalizeText(`
 
@@ -976,78 +1003,78 @@ function getSearchableText(product) {
 
 
 /* =================================
-DISTANCIA LEVENSHTEIN
+DISTANCIA TEXTO
 ================================= */
 
-function levenshtein(a, b) {
+function levenshtein(
+  a,
+  b
+) {
 
   const matrix =
-    Array.from(
-      {
-        length:
-          b.length + 1
-      },
-      () =>
-        new Array(
-          a.length + 1
-        ).fill(0)
-    );
+    [];
 
 
   for (
     let i = 0;
-    i <= a.length;
+    i <= b.length;
     i++
   ) {
 
-    matrix[0][i] =
-      i;
+    matrix[i] =
+      [i];
 
   }
 
 
   for (
     let j = 0;
-    j <= b.length;
+    j <= a.length;
     j++
   ) {
 
-    matrix[j][0] =
+    matrix[0][j] =
       j;
 
   }
 
 
   for (
-    let j = 1;
-    j <= b.length;
-    j++
+    let i = 1;
+    i <= b.length;
+    i++
   ) {
 
     for (
-      let i = 1;
-      i <= a.length;
-      i++
+      let j = 1;
+      j <= a.length;
+      j++
     ) {
 
-      const cost =
-        a[i - 1] ===
-        b[j - 1]
-          ? 0
-          : 1;
+      if (
+        b.charAt(i - 1) ===
+        a.charAt(j - 1)
+      ) {
 
+        matrix[i][j] =
+          matrix[i - 1][j - 1];
 
-      matrix[j][i] =
-        Math.min(
+      }
 
-          matrix[j][i - 1] + 1,
+      else {
 
-          matrix[j - 1][i] + 1,
+        matrix[i][j] =
+          Math.min(
 
-          matrix[j - 1][i - 1] +
-            cost
+            matrix[i - 1][j - 1] + 1,
 
-        );
+            matrix[i][j - 1] + 1,
+
+            matrix[i - 1][j] + 1
+
+          );
+
+      }
 
     }
 
@@ -1060,7 +1087,7 @@ function levenshtein(a, b) {
 
 
 /* =================================
-BUSCADOR TOLERANTE
+BUSCADOR INTELIGENTE
 ================================= */
 
 function fuzzyMatch(
@@ -1082,13 +1109,13 @@ function fuzzyMatch(
 
 
   const searchable =
-    getSearchableText(
+    searchableProduct(
       product
     );
 
 
   /*
-  COINCIDENCIA NORMAL
+  COINCIDENCIA DIRECTA
   */
 
   if (
@@ -1103,259 +1130,134 @@ function fuzzyMatch(
 
 
   /*
-  MODELO SIN ESPACIOS
+  DIVIDIR BÚSQUEDA
   */
 
-  const model =
-    normalizeText(
-      product.model
-    );
-
-
-  if (
-    model.includes(
-      normalizedQuery
-    )
-    ||
-    normalizedQuery.includes(
-      model
-    )
-  ) {
-
-    return true;
-
-  }
-
-
-  /*
-  TOLERANCIA A ERRORES
-  EJ:
-  samsun -> samsung
-  */
-
-  if (
-    normalizedQuery.length >= 4
-  ) {
-
-    const distance =
-      levenshtein(
-        normalizedQuery,
-        model
-      );
-
-
-    const tolerance =
-      Math.max(
-        1,
-        Math.floor(
-          normalizedQuery.length *
-          .25
-        )
-      );
-
-
-    if (
-      distance <= tolerance
-    ) {
-
-      return true;
-
-    }
-
-  }
-
-
-  /*
-  BUSCAR POR PARTES
-  */
-
-  const queryPieces =
+  const queryWords =
     String(query)
 
       .toLowerCase()
+
+      .trim()
 
       .split(/\s+/)
 
       .filter(Boolean);
 
 
-  if (
-    queryPieces.length > 1
-  ) {
+  const productWords = [
 
-    return queryPieces.every(
-      piece => {
+    product.brand,
 
-        const normalizedPiece =
-          normalizeText(piece);
+    ...product.model.split(/\s+/),
 
+    product.variant,
 
-        if (
-          searchable.includes(
-            normalizedPiece
-          )
-        ) {
+    product.storage
 
-          return true;
+  ]
 
-        }
+    .filter(Boolean)
 
-
-        if (
-          normalizedPiece.length < 4
-        ) {
-
-          return false;
-
-        }
-
-
-        const words = [
-
-          normalizeText(
-            product.brand
-          ),
-
-          ...product.model
-            .split(/\s+/)
-            .map(
-              normalizeText
-            )
-
-        ];
-
-
-        return words.some(
-          word => {
-
-            if (
-              !word
-            ) {
-
-              return false;
-
-            }
-
-
-            return levenshtein(
-              normalizedPiece,
-              word
-            ) <= 1;
-
-          }
-        );
-
-      }
+    .map(
+      normalizeText
     );
 
-  }
+
+  return queryWords.every(
+    word => {
+
+      const cleanWord =
+        normalizeText(word);
 
 
-  return false;
+      if (
+        searchable.includes(
+          cleanWord
+        )
+      ) {
+
+        return true;
+
+      }
+
+
+      if (
+        cleanWord.length < 4
+      ) {
+
+        return false;
+
+      }
+
+
+      return productWords.some(
+        productWord => {
+
+          if (
+            !productWord
+          ) {
+
+            return false;
+
+          }
+
+
+          return levenshtein(
+            cleanWord,
+            productWord
+          ) <= 1;
+
+        }
+      );
+
+    }
+  );
 
 }
 
 
 /* =================================
-BADGES
+BADGE
 ================================= */
 
-function getBadgeClass(status) {
+function getBadgeClass(
+  status
+) {
+
+  const statusText =
+    String(
+      status || ""
+    ).toLowerCase();
+
 
   const redStatuses = [
 
-    "Nuevo",
+    "nuevo",
 
-    "Semi Nuevo",
+    "semi nuevo",
 
-    "Nuevo Chip Físico",
+    "nuevo chip físico",
 
-    "Nuevo eSIM",
+    "nuevo esim",
 
-    "Rosado",
+    "rosado",
 
-    "eSIM"
+    "esim"
 
   ];
 
 
-  const value =
-    String(status || "")
-      .toLowerCase();
-
-
   return redStatuses.some(
     item =>
-      value.includes(
-        item.toLowerCase()
+      statusText.includes(
+        item
       )
   )
+
     ? "red"
+
     : "";
-
-}
-
-
-/* =================================
-RESALTAR BÚSQUEDA
-================================= */
-
-function highlightText(
-  text,
-  query
-) {
-
-  if (
-    !query
-  ) {
-
-    return text;
-
-  }
-
-
-  const cleanQuery =
-    String(query)
-      .trim();
-
-
-  if (
-    cleanQuery.length < 2
-  ) {
-
-    return text;
-
-  }
-
-
-  const escaped =
-    cleanQuery.replace(
-      /[.*+?^${}()|[\]\\]/g,
-      "\\$&"
-    );
-
-
-  try {
-
-    const regex =
-      new RegExp(
-        `(${escaped})`,
-        "ig"
-      );
-
-
-    return text.replace(
-      regex,
-      "<mark>$1</mark>"
-    );
-
-  }
-
-  catch {
-
-    return text;
-
-  }
 
 }
 
@@ -1379,17 +1281,6 @@ function createProductCard(
     "product-card card-enter";
 
 
-  if (
-    searchTerm
-  ) {
-
-    card.classList.add(
-      "search-match"
-    );
-
-  }
-
-
   card.style.animationDelay =
     `${Math.min(
       index * 35,
@@ -1398,6 +1289,7 @@ function createProductCard(
 
 
   const badgeHTML =
+
     product.status
 
       ? `
@@ -1416,7 +1308,8 @@ function createProductCard(
 
       : `
 
-        <div class="badges"></div>
+        <div class="badges">
+        </div>
 
       `;
 
@@ -1428,10 +1321,7 @@ function createProductCard(
       <div>
 
         <h3 class="product-name">
-          ${highlightText(
-            product.model,
-            searchTerm
-          )}
+          ${product.model}
         </h3>
 
         ${
@@ -1482,7 +1372,7 @@ function createProductCard(
 
 
 /* =================================
-VARIANTES DISPONIBLES
+VARIANTES
 ================================= */
 
 function getAvailableVariants(
@@ -1498,12 +1388,13 @@ function getAvailableVariants(
   }
 
 
-  const variants =
+  const found =
     products
 
       .filter(
         product =>
-          product.brand === brand
+          product.brand ===
+          brand
       )
 
       .map(
@@ -1517,15 +1408,15 @@ function getAvailableVariants(
   const unique =
     [
       ...new Set(
-        variants
+        found
       )
     ];
 
 
   return variantOrder.filter(
-    variant =>
+    item =>
       unique.includes(
-        variant
+        item
       )
   );
 
@@ -1533,7 +1424,7 @@ function getAvailableVariants(
 
 
 /* =================================
-FILTROS SECUNDARIOS
+SUBFILTROS
 ================================= */
 
 function updateSecondaryFilters() {
@@ -1549,7 +1440,9 @@ function updateSecondaryFilters() {
 
 
   /*
-  INICIO O UNA SOLA VARIANTE
+  NO MOSTRAR SI ESTAMOS
+  EN INICIO O SOLO EXISTE
+  UNA VARIANTE
   */
 
   if (
@@ -1603,7 +1496,7 @@ function updateSecondaryFilters() {
 
 
   options.forEach(
-    (type, index) => {
+    type => {
 
       const button =
         document.createElement(
@@ -1627,17 +1520,15 @@ function updateSecondaryFilters() {
         type;
 
 
-      button.style.animationDelay =
-        `${index * 30}ms`;
-
-
       if (
         activeType === type
       ) {
 
-        button.classList.add(
-          "active"
-        );
+        button
+          .classList
+          .add(
+            "active"
+          );
 
       }
 
@@ -1664,9 +1555,10 @@ function updateSecondaryFilters() {
       );
 
 
-      secondaryFilters.appendChild(
-        button
-      );
+      secondaryFilters
+        .appendChild(
+          button
+        );
 
     }
   );
@@ -1675,7 +1567,7 @@ function updateSecondaryFilters() {
 
 
 /* =================================
-MARCAS
+MARCAS ACTIVAS
 ================================= */
 
 function updateBrandButtons() {
@@ -1699,7 +1591,80 @@ function updateBrandButtons() {
 
 
 /* =================================
-FILTRAR
+ESTADO
+================================= */
+
+function matchStatus(
+  product
+) {
+
+  if (
+    activeStatus === "Todos"
+  ) {
+
+    return true;
+
+  }
+
+
+  const status =
+    String(
+      product.status || ""
+    ).toLowerCase();
+
+
+  if (
+    activeStatus === "Nuevo"
+  ) {
+
+    return (
+
+      status.includes(
+        "nuevo"
+      )
+
+      &&
+
+      !status.includes(
+        "semi"
+      )
+
+    );
+
+  }
+
+
+  if (
+    activeStatus ===
+    "Semi Nuevo"
+  ) {
+
+    return status.includes(
+      "semi nuevo"
+    );
+
+  }
+
+
+  if (
+    activeStatus ===
+    "Usado"
+  ) {
+
+    return status.includes(
+      "usado"
+    );
+
+  }
+
+
+  return true;
+
+}
+
+
+/* =================================
+FILTRAR PRODUCTOS
 ================================= */
 
 function filterProducts() {
@@ -1712,81 +1677,34 @@ function filterProducts() {
         const matchesBrand =
 
           activeBrand ===
-            "Todos"
+          "Todos"
 
           ||
 
           product.brand ===
-            activeBrand;
+          activeBrand;
 
 
         const matchesType =
 
           activeType ===
-            "Todos"
+          "Todos"
 
           ||
 
           product.variant ===
-            activeType;
+          activeType;
 
 
         const matchesStorage =
 
           activeStorage ===
-            "Todos"
+          "Todos"
 
           ||
 
           product.storage ===
-            activeStorage;
-
-
-        let matchesStatus =
-          true;
-
-
-        if (
-          activeStatus !==
-            "Todos"
-        ) {
-
-          const status =
-            String(
-              product.status || ""
-            ).toLowerCase();
-
-
-          if (
-            activeStatus ===
-              "Nuevo"
-          ) {
-
-            matchesStatus =
-
-              status.includes(
-                "nuevo"
-              )
-
-              &&
-
-              !status.includes(
-                "semi"
-              );
-
-          }
-
-          else {
-
-            matchesStatus =
-              status.includes(
-                activeStatus
-                  .toLowerCase()
-              );
-
-          }
-
-        }
+          activeStorage;
 
 
         const matchesSearch =
@@ -1810,7 +1728,9 @@ function filterProducts() {
 
           &&
 
-          matchesStatus
+          matchStatus(
+            product
+          )
 
           &&
 
@@ -1822,14 +1742,19 @@ function filterProducts() {
     );
 
 
+  /*
+  ORDEN PRECIO
+  */
+
   if (
     sortOrder ===
-      "price-low"
+    "price-low"
   ) {
 
     filtered.sort(
       (a, b) =>
-        a.price - b.price
+        a.price -
+        b.price
     );
 
   }
@@ -1837,12 +1762,13 @@ function filterProducts() {
 
   if (
     sortOrder ===
-      "price-high"
+    "price-high"
   ) {
 
     filtered.sort(
       (a, b) =>
-        b.price - a.price
+        b.price -
+        a.price
     );
 
   }
@@ -1896,56 +1822,45 @@ function getSuggestions() {
   }
 
 
-  const matching =
-    products.filter(
-      product =>
-        fuzzyMatch(
-          product,
-          searchTerm
-        )
-    );
+  const matches =
+    globalSearch();
 
-
-  /*
-  EVITAR MOSTRAR
-  MUCHAS VERSIONES
-  DEL MISMO MODELO
-  */
 
   const seen =
     new Set();
 
 
-  const unique =
+  const suggestions =
     [];
 
 
   for (
-    const product of matching
+    const product of matches
   ) {
 
-    const key =
-      product.model;
-
-
     if (
-      !seen.has(key)
+      seen.has(
+        product.model
+      )
     ) {
 
-      seen.add(
-        key
-      );
-
-
-      unique.push(
-        product
-      );
+      continue;
 
     }
 
 
+    seen.add(
+      product.model
+    );
+
+
+    suggestions.push(
+      product
+    );
+
+
     if (
-      unique.length >= 7
+      suggestions.length >= 6
     ) {
 
       break;
@@ -1955,13 +1870,13 @@ function getSuggestions() {
   }
 
 
-  return unique;
+  return suggestions;
 
 }
 
 
 /* =================================
-MOSTRAR SUGERENCIAS
+RENDER SUGERENCIAS
 ================================= */
 
 function renderSuggestions() {
@@ -1996,12 +1911,12 @@ function renderSuggestions() {
         );
 
 
-      button.type =
-        "button";
-
-
       button.className =
         "suggestion-item";
+
+
+      button.type =
+        "button";
 
 
       button.innerHTML = `
@@ -2013,15 +1928,13 @@ function renderSuggestions() {
           </span>
 
           <span class="suggestion-details">
-            ${brandNames[product.brand]}
-            ·
-            ${product.variant || "Equipo"}
+            ${product.variant || "Equipo"} · ${product.storage}
           </span>
 
         </span>
 
         <span class="suggestion-price">
-          Desde L ${formatPrice(product.price)}
+          L ${formatPrice(product.price)}
         </span>
 
       `;
@@ -2039,9 +1952,10 @@ function renderSuggestions() {
       );
 
 
-      searchSuggestions.appendChild(
-        button
-      );
+      searchSuggestions
+        .appendChild(
+          button
+        );
 
     }
   );
@@ -2072,7 +1986,7 @@ function hideSuggestions() {
 
 
 /* =================================
-SELECCIONAR SUGERENCIA
+ELEGIR SUGERENCIA
 ================================= */
 
 function selectSuggestion(
@@ -2095,9 +2009,11 @@ function selectSuggestion(
     product.model;
 
 
-  clearSearch.classList.add(
-    "show"
-  );
+  clearSearch
+    .classList
+    .add(
+      "show"
+    );
 
 
   hideSuggestions();
@@ -2120,15 +2036,13 @@ function selectSuggestion(
 
 
 /* =================================
-CONTADOR POR CATEGORÍA
+CONTADOR CATEGORÍA
 ================================= */
 
-function getBrandTotal(
-  brand
-) {
+function getCategoryTotal() {
 
   if (
-    brand === "Todos"
+    activeBrand === "Todos"
   ) {
 
     return products.length;
@@ -2138,54 +2052,62 @@ function getBrandTotal(
 
   return products.filter(
     product =>
-      product.brand === brand
+      product.brand ===
+      activeBrand
   ).length;
 
 }
 
 
 /* =================================
-TÍTULO + CONTADOR
+INFORMACIÓN CATÁLOGO
 ================================= */
 
-function updateCatalogInformation(
+function updateCatalogInfo(
   filtered
 ) {
 
-  const title =
-
-    activeBrand === "Todos"
-
-      ? "Todos los equipos"
-
-      : brandNames[
-          activeBrand
-        ];
-
-
-  catalogTitle.textContent =
-    title;
-
-
-  const categoryTotal =
-    getBrandTotal(
-      activeBrand
-    );
-
-
   if (
-    activeBrand === "Todos"
+    activeBrand ===
+    "Todos"
   ) {
+
+    catalogTitle.textContent =
+      "Todos los equipos";
+
 
     productCount.textContent =
       `${filtered.length} equipos encontrados`;
+
+
+    return;
+
+  }
+
+
+  catalogTitle.textContent =
+    brandNames[
+      activeBrand
+    ];
+
+
+  const total =
+    getCategoryTotal();
+
+
+  if (
+    filtered.length === total
+  ) {
+
+    productCount.textContent =
+      `${total} equipos`;
 
   }
 
   else {
 
     productCount.textContent =
-      `${brandNames[activeBrand]} · ${categoryTotal} equipos · ${filtered.length} visibles`;
+      `${filtered.length} de ${total} equipos`;
 
   }
 
@@ -2206,8 +2128,7 @@ function updateBreadcrumb() {
 
 
   if (
-    activeBrand !==
-      "Todos"
+    activeBrand !== "Todos"
   ) {
 
     items.push(
@@ -2220,8 +2141,7 @@ function updateBreadcrumb() {
 
 
   if (
-    activeType !==
-      "Todos"
+    activeType !== "Todos"
   ) {
 
     items.push(
@@ -2232,8 +2152,7 @@ function updateBreadcrumb() {
 
 
   if (
-    activeStorage !==
-      "Todos"
+    activeStorage !== "Todos"
   ) {
 
     items.push(
@@ -2244,8 +2163,7 @@ function updateBreadcrumb() {
 
 
   if (
-    activeStatus !==
-      "Todos"
+    activeStatus !== "Todos"
   ) {
 
     items.push(
@@ -2259,36 +2177,39 @@ function updateBreadcrumb() {
     items
 
       .map(
-        (item, index) => {
+        (
+          item,
+          index
+        ) => {
 
-          const isLast =
+          const last =
             index ===
             items.length - 1;
 
 
           return `
 
-            <span class="breadcrumb-item">
-
-              <span class="${
-                isLast
+            <span
+              class="${
+                last
                   ? "breadcrumb-current"
                   : ""
-              }">
-                ${item}
-              </span>
-
-              ${
-                !isLast
-                  ? `
-                    <span class="breadcrumb-separator">
-                      ›
-                    </span>
-                  `
-                  : ""
-              }
-
+              }"
+            >
+              ${item}
             </span>
+
+            ${
+              !last
+
+                ? `
+                  <span class="breadcrumb-separator">
+                    ›
+                  </span>
+                `
+
+                : ""
+            }
 
           `;
 
@@ -2301,19 +2222,23 @@ function updateBreadcrumb() {
 
 
 /* =================================
-MENSAJES
+OCULTAR MENSAJES
 ================================= */
 
 function hideMessages() {
 
-  emptyState.classList.remove(
-    "show"
-  );
+  smartMessage
+    .classList
+    .remove(
+      "show"
+    );
 
 
-  smartMessage.classList.remove(
-    "show"
-  );
+  emptyState
+    .classList
+    .remove(
+      "show"
+    );
 
 
   suggestedBrand =
@@ -2323,15 +2248,20 @@ function hideMessages() {
 
 
 /* =================================
-DETECTAR CATEGORÍA INCORRECTA
+MENSAJES INTELIGENTES
 ================================= */
 
-function checkWrongCategory(
+function updateMessages(
   filtered
 ) {
 
   hideMessages();
 
+
+  /*
+  HAY RESULTADOS:
+  NO MOSTRAR NINGÚN ERROR
+  */
 
   if (
     filtered.length > 0
@@ -2341,6 +2271,11 @@ function checkWrongCategory(
 
   }
 
+
+  /*
+  SIN BÚSQUEDA,
+  SOLO FILTROS
+  */
 
   if (
     !searchTerm
@@ -2354,9 +2289,11 @@ function checkWrongCategory(
       "Prueba cambiando el estado, almacenamiento o categoría.";
 
 
-    emptyState.classList.add(
-      "show"
-    );
+    emptyState
+      .classList
+      .add(
+        "show"
+      );
 
 
     return;
@@ -2364,12 +2301,16 @@ function checkWrongCategory(
   }
 
 
-  const globalResults =
+  const global =
     globalSearch();
 
 
+  /*
+  NO EXISTE
+  */
+
   if (
-    globalResults.length === 0
+    global.length === 0
   ) {
 
     emptyTitle.textContent =
@@ -2377,12 +2318,14 @@ function checkWrongCategory(
 
 
     emptyMessage.textContent =
-      `No encontramos resultados para "${searchTerm}". Prueba escribiendo menos palabras o revisa el modelo.`;
+      `No encontramos "${searchTerm}". Revisa el modelo o intenta otra búsqueda.`;
 
 
-    emptyState.classList.add(
-      "show"
-    );
+    emptyState
+      .classList
+      .add(
+        "show"
+      );
 
 
     return;
@@ -2393,7 +2336,7 @@ function checkWrongCategory(
   const brands =
     [
       ...new Set(
-        globalResults.map(
+        global.map(
           product =>
             product.brand
         )
@@ -2401,12 +2344,21 @@ function checkWrongCategory(
     ];
 
 
+  /*
+  CATEGORÍA INCORRECTA
+  */
+
   if (
-    activeBrand !== "Todos"
+
+    activeBrand !==
+    "Todos"
+
     &&
+
     !brands.includes(
       activeBrand
     )
+
   ) {
 
     suggestedBrand =
@@ -2418,16 +2370,18 @@ function checkWrongCategory(
 
 
     smartText.textContent =
-      `Encontramos "${searchTerm}", pero estás viendo ${brandNames[activeBrand]}. Selecciona ${brandNames[suggestedBrand]} para verlo.`;
+      `"${searchTerm}" pertenece a ${brandNames[suggestedBrand]}. Actualmente estás viendo ${brandNames[activeBrand]}.`;
 
 
     smartAction.textContent =
       `Ir a ${brandNames[suggestedBrand]}`;
 
 
-    smartMessage.classList.add(
-      "show"
-    );
+    smartMessage
+      .classList
+      .add(
+        "show"
+      );
 
 
     return;
@@ -2435,23 +2389,30 @@ function checkWrongCategory(
   }
 
 
+  /*
+  EXISTE PERO LOS FILTROS
+  LO OCULTAN
+  */
+
   emptyTitle.textContent =
-    "Los filtros están ocultando el equipo";
+    "Los filtros ocultan este equipo";
 
 
   emptyMessage.textContent =
-    `Encontramos "${searchTerm}", pero alguno de los filtros seleccionados no coincide. Usa "Limpiar filtros" para mostrarlo.`;
+    `Encontramos "${searchTerm}", pero alguno de los filtros seleccionados no coincide.`;
 
 
-  emptyState.classList.add(
-    "show"
-  );
+  emptyState
+    .classList
+    .add(
+      "show"
+    );
 
 }
 
 
 /* =================================
-ANIMACIÓN BUSCADOR
+ANIMACIÓN RESULTADO
 ================================= */
 
 function animateSearchSuccess() {
@@ -2465,29 +2426,21 @@ function animateSearchSuccess() {
   }
 
 
-  searchWrapper.classList.remove(
-    "search-success"
-  );
+  searchWrapper
+    .classList
+    .remove(
+      "search-success"
+    );
 
 
   void searchWrapper.offsetWidth;
 
 
-  searchWrapper.classList.add(
-    "search-success"
-  );
-
-
-  setTimeout(
-    () => {
-
-      searchWrapper.classList.remove(
-        "search-success"
-      );
-
-    },
-    600
-  );
+  searchWrapper
+    .classList
+    .add(
+      "search-success"
+    );
 
 }
 
@@ -2515,26 +2468,25 @@ function renderProducts(
       "";
 
 
-    hideMessages();
-
-
     filtered.forEach(
-      (product, index) => {
+      (
+        product,
+        index
+      ) => {
 
-        productsGrid.appendChild(
-
-          createProductCard(
-            product,
-            index
-          )
-
-        );
+        productsGrid
+          .appendChild(
+            createProductCard(
+              product,
+              index
+            )
+          );
 
       }
     );
 
 
-    updateCatalogInformation(
+    updateCatalogInfo(
       filtered
     );
 
@@ -2542,7 +2494,7 @@ function renderProducts(
     updateBreadcrumb();
 
 
-    checkWrongCategory(
+    updateMessages(
       filtered
     );
 
@@ -2561,9 +2513,11 @@ function renderProducts(
     requestAnimationFrame(
       () => {
 
-        productsGrid.classList.remove(
-          "is-switching"
-        );
+        productsGrid
+          .classList
+          .remove(
+            "is-switching"
+          );
 
       }
     );
@@ -2575,15 +2529,17 @@ function renderProducts(
     animate
   ) {
 
-    productsGrid.classList.add(
-      "is-switching"
-    );
+    productsGrid
+      .classList
+      .add(
+        "is-switching"
+      );
 
 
     renderTimer =
       setTimeout(
         draw,
-        120
+        110
       );
 
   }
@@ -2613,9 +2569,11 @@ function clearSearchInput(
     "";
 
 
-  clearSearch.classList.remove(
-    "show"
-  );
+  clearSearch
+    .classList
+    .remove(
+      "show"
+    );
 
 
   hideSuggestions();
@@ -2654,9 +2612,8 @@ function changeBrand(
 
 
   /*
-  AL CAMBIAR MANUALMENTE
-  DE MARCA SE LIMPIA
-  EL BUSCADOR
+  CAMBIO MANUAL:
+  LIMPIAR BÚSQUEDA
   */
 
   clearSearchInput(
@@ -2681,7 +2638,7 @@ function changeBrand(
 
 
 /* =================================
-MARCAS
+EVENTOS MARCAS
 ================================= */
 
 brandTabs.forEach(
@@ -2714,13 +2671,12 @@ searchInput.addEventListener(
       event.target.value.trim();
 
 
-    clearSearch.classList.toggle(
-
-      "show",
-
-      searchTerm.length > 0
-
-    );
+    clearSearch
+      .classList
+      .toggle(
+        "show",
+        searchTerm.length > 0
+      );
 
 
     renderSuggestions();
@@ -2827,7 +2783,7 @@ sortFilter.addEventListener(
 VISTA
 ================================= */
 
-function setViewMode(
+function setView(
   mode
 ) {
 
@@ -2835,31 +2791,28 @@ function setViewMode(
     mode;
 
 
-  productsGrid.classList.toggle(
-
-    "list-view",
-
-    viewMode === "list"
-
-  );
-
-
-  gridViewBtn.classList.toggle(
-
-    "active",
-
-    viewMode === "grid"
-
-  );
+  productsGrid
+    .classList
+    .toggle(
+      "list-view",
+      viewMode === "list"
+    );
 
 
-  listViewBtn.classList.toggle(
+  gridViewBtn
+    .classList
+    .toggle(
+      "active",
+      viewMode === "grid"
+    );
 
-    "active",
 
-    viewMode === "list"
-
-  );
+  listViewBtn
+    .classList
+    .toggle(
+      "active",
+      viewMode === "list"
+    );
 
 
   updateURL();
@@ -2871,7 +2824,7 @@ gridViewBtn.addEventListener(
   "click",
   () => {
 
-    setViewMode(
+    setView(
       "grid"
     );
 
@@ -2883,7 +2836,7 @@ listViewBtn.addEventListener(
   "click",
   () => {
 
-    setViewMode(
+    setView(
       "list"
     );
 
@@ -2945,7 +2898,7 @@ clearAllFilters.addEventListener(
 
 
 /* =================================
-MENSAJE INTELIGENTE
+BOTÓN INTELIGENTE
 ================================= */
 
 smartAction.addEventListener(
@@ -3079,7 +3032,7 @@ resetBtn.addEventListener(
 
 
 /* =================================
-GUARDAR ESTADO EN URL
+URL
 ================================= */
 
 function updateURL() {
@@ -3089,8 +3042,7 @@ function updateURL() {
 
 
   if (
-    activeBrand !==
-      "Todos"
+    activeBrand !== "Todos"
   ) {
 
     params.set(
@@ -3102,8 +3054,7 @@ function updateURL() {
 
 
   if (
-    activeType !==
-      "Todos"
+    activeType !== "Todos"
   ) {
 
     params.set(
@@ -3115,8 +3066,7 @@ function updateURL() {
 
 
   if (
-    activeStatus !==
-      "Todos"
+    activeStatus !== "Todos"
   ) {
 
     params.set(
@@ -3128,8 +3078,7 @@ function updateURL() {
 
 
   if (
-    activeStorage !==
-      "Todos"
+    activeStorage !== "Todos"
   ) {
 
     params.set(
@@ -3141,8 +3090,7 @@ function updateURL() {
 
 
   if (
-    sortOrder !==
-      "default"
+    sortOrder !== "default"
   ) {
 
     params.set(
@@ -3166,8 +3114,7 @@ function updateURL() {
 
 
   if (
-    viewMode ===
-      "list"
+    viewMode === "list"
   ) {
 
     params.set(
@@ -3182,7 +3129,7 @@ function updateURL() {
     params.toString();
 
 
-  const url =
+  const newURL =
 
     query
 
@@ -3197,7 +3144,7 @@ function updateURL() {
 
     "",
 
-    url
+    newURL
 
   );
 
@@ -3205,10 +3152,10 @@ function updateURL() {
 
 
 /* =================================
-CARGAR FILTROS DE URL
+CARGAR URL
 ================================= */
 
-function loadFromURL() {
+function loadURL() {
 
   const params =
     new URLSearchParams(
@@ -3219,42 +3166,6 @@ function loadFromURL() {
   const brand =
     params.get(
       "brand"
-    );
-
-
-  const type =
-    params.get(
-      "type"
-    );
-
-
-  const status =
-    params.get(
-      "status"
-    );
-
-
-  const storage =
-    params.get(
-      "storage"
-    );
-
-
-  const sort =
-    params.get(
-      "sort"
-    );
-
-
-  const search =
-    params.get(
-      "search"
-    );
-
-
-  const view =
-    params.get(
-      "view"
     );
 
 
@@ -3274,6 +3185,12 @@ function loadFromURL() {
   }
 
 
+  const type =
+    params.get(
+      "type"
+    );
+
+
   if (
     type
   ) {
@@ -3282,6 +3199,12 @@ function loadFromURL() {
       type;
 
   }
+
+
+  const status =
+    params.get(
+      "status"
+    );
 
 
   if (
@@ -3302,6 +3225,12 @@ function loadFromURL() {
       status;
 
   }
+
+
+  const storage =
+    params.get(
+      "storage"
+    );
 
 
   if (
@@ -3326,6 +3255,12 @@ function loadFromURL() {
   }
 
 
+  const sort =
+    params.get(
+      "sort"
+    );
+
+
   if (
     [
       "price-low",
@@ -3345,6 +3280,12 @@ function loadFromURL() {
   }
 
 
+  const search =
+    params.get(
+      "search"
+    );
+
+
   if (
     search
   ) {
@@ -3357,16 +3298,19 @@ function loadFromURL() {
       search;
 
 
-    clearSearch.classList.add(
-      "show"
-    );
+    clearSearch
+      .classList
+      .add(
+        "show"
+      );
 
   }
 
 
   if (
-    view ===
-      "list"
+    params.get(
+      "view"
+    ) === "list"
   ) {
 
     viewMode =
@@ -3381,28 +3325,14 @@ function loadFromURL() {
 COMPARTIR
 ================================= */
 
-async function shareCurrentCatalog() {
+async function shareCatalog() {
 
   updateURL();
 
 
-  const shareData = {
+  const url =
+    window.location.href;
 
-    title:
-      "Catálogo de equipos",
-
-    text:
-      "Consulta estos equipos y precios.",
-
-    url:
-      window.location.href
-
-  };
-
-
-  /*
-  CELULARES COMPATIBLES
-  */
 
   if (
     navigator.share
@@ -3410,9 +3340,18 @@ async function shareCurrentCatalog() {
 
     try {
 
-      await navigator.share(
-        shareData
-      );
+      await navigator.share({
+
+        title:
+          "Catálogo de equipos",
+
+        text:
+          "Consulta nuestros equipos y precios.",
+
+        url:
+          url
+
+      });
 
 
       return;
@@ -3425,7 +3364,7 @@ async function shareCurrentCatalog() {
 
       if (
         error.name ===
-          "AbortError"
+        "AbortError"
       ) {
 
         return;
@@ -3437,14 +3376,10 @@ async function shareCurrentCatalog() {
   }
 
 
-  /*
-  COPIAR LINK
-  */
-
   try {
 
     await navigator.clipboard.writeText(
-      window.location.href
+      url
     );
 
 
@@ -3457,7 +3392,7 @@ async function shareCurrentCatalog() {
   catch {
 
     showToast(
-      "No se pudo copiar el enlace"
+      "No se pudo copiar"
     );
 
   }
@@ -3467,7 +3402,7 @@ async function shareCurrentCatalog() {
 
 shareBtn.addEventListener(
   "click",
-  shareCurrentCatalog
+  shareCatalog
 );
 
 
@@ -3488,21 +3423,25 @@ function showToast(
     message;
 
 
-  toast.classList.add(
-    "show"
-  );
+  toast
+    .classList
+    .add(
+      "show"
+    );
 
 
   toastTimer =
     setTimeout(
       () => {
 
-        toast.classList.remove(
-          "show"
-        );
+        toast
+          .classList
+          .remove(
+            "show"
+          );
 
       },
-      2200
+      2000
     );
 
 }
@@ -3516,13 +3455,12 @@ window.addEventListener(
   "scroll",
   () => {
 
-    backToTop.classList.toggle(
-
-      "show",
-
-      window.scrollY > 500
-
-    );
+    backToTop
+      .classList
+      .toggle(
+        "show",
+        window.scrollY > 450
+      );
 
   }
 );
@@ -3547,7 +3485,7 @@ backToTop.addEventListener(
 
 
 /* =================================
-CLICK FUERA SUGERENCIAS
+CLICK FUERA
 ================================= */
 
 document.addEventListener(
@@ -3569,7 +3507,7 @@ document.addEventListener(
 
 
 /* =================================
-ESC
+ESCAPE
 ================================= */
 
 document.addEventListener(
@@ -3577,22 +3515,10 @@ document.addEventListener(
   event => {
 
     if (
-      event.key ===
-        "Escape"
+      event.key === "Escape"
     ) {
 
       hideSuggestions();
-
-
-      if (
-        searchTerm
-      ) {
-
-        clearSearchInput(
-          true
-        );
-
-      }
 
     }
 
@@ -3601,10 +3527,10 @@ document.addEventListener(
 
 
 /* =================================
-INICIO
+INICIAR
 ================================= */
 
-loadFromURL();
+loadURL();
 
 
 updateBrandButtons();
@@ -3613,7 +3539,7 @@ updateBrandButtons();
 updateSecondaryFilters();
 
 
-setViewMode(
+setView(
   viewMode
 );
 

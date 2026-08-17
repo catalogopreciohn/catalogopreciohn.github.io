@@ -11,7 +11,7 @@
 
   <meta
     name="description"
-    content="Catálogo de equipos disponibles y precios."
+    content="Catálogo de equipos y precios disponibles."
   >
 
   <title>Catálogo de equipos</title>
@@ -31,17 +31,18 @@ HEADER
 
 <header class="hero">
 
-  <div class="container">
+  <div class="container hero-container">
 
     <span class="eyebrow">
       LISTADO DE PRECIOS
     </span>
 
     <h1>
-      Catálogo de<br>equipos
+      Catálogo de<br>
+      equipos
     </h1>
 
-    <p>
+    <p class="hero-description">
       Consulta nuestros modelos y precios disponibles.
     </p>
 
@@ -50,7 +51,10 @@ HEADER
 
     <div class="search-container">
 
-      <div class="search-wrapper">
+      <div
+        class="search-wrapper"
+        id="searchWrapper"
+      >
 
         <span class="search-icon">
           ⌕
@@ -65,8 +69,8 @@ HEADER
         >
 
         <button
-          id="clearSearch"
           class="clear-search"
+          id="clearSearch"
           type="button"
           aria-label="Limpiar búsqueda"
         >
@@ -79,8 +83,8 @@ HEADER
       <!-- SUGERENCIAS -->
 
       <div
-        id="searchSuggestions"
         class="search-suggestions"
+        id="searchSuggestions"
       >
       </div>
 
@@ -95,241 +99,250 @@ HEADER
 CONTENIDO
 ================================= -->
 
-<main class="container">
+<main>
+
+  <div class="container">
 
 
-  <!-- MARCAS -->
+    <!-- =================================
+    MARCAS
+    ================================= -->
 
-  <section class="filters-section">
+    <section class="filters-section">
 
-    <div
-      class="brand-tabs"
-      id="brandTabs"
-    >
 
-      <button
-        class="brand-tab active"
-        data-brand="Todos"
-        type="button"
+      <div
+        class="brand-tabs"
+        id="brandTabs"
       >
-        <span class="home-icon">⌂</span>
-        Inicio
-      </button>
 
-      <button
-        class="brand-tab"
-        data-brand="Apple"
-        type="button"
-      >
-        iPhone
-      </button>
+        <button
+          class="brand-tab active"
+          data-brand="Todos"
+          type="button"
+        >
+          <span class="home-icon">⌂</span>
+          Inicio
+        </button>
 
-      <button
-        class="brand-tab"
-        data-brand="Samsung"
-        type="button"
-      >
-        Samsung
-      </button>
+        <button
+          class="brand-tab"
+          data-brand="Apple"
+          type="button"
+        >
+          iPhone
+        </button>
 
-      <button
-        class="brand-tab"
-        data-brand="Google"
-        type="button"
-      >
-        Google Pixel
-      </button>
+        <button
+          class="brand-tab"
+          data-brand="Samsung"
+          type="button"
+        >
+          Samsung
+        </button>
 
-    </div>
-
-
-    <!-- TIPOS DINÁMICOS -->
-
-    <div
-      class="secondary-filters hidden"
-      id="secondaryFilters"
-    >
-    </div>
-
-
-    <!-- FILTROS AVANZADOS -->
-
-    <div class="advanced-filters">
-
-
-      <!-- ESTADO -->
-
-      <div class="filter-control">
-
-        <label for="statusFilter">
-          Estado
-        </label>
-
-        <select id="statusFilter">
-
-          <option value="Todos">
-            Todos
-          </option>
-
-          <option value="Nuevo">
-            Nuevo
-          </option>
-
-          <option value="Semi Nuevo">
-            Semi Nuevo
-          </option>
-
-          <option value="Usado">
-            Usado
-          </option>
-
-        </select>
+        <button
+          class="brand-tab"
+          data-brand="Google"
+          type="button"
+        >
+          Google Pixel
+        </button>
 
       </div>
 
 
-      <!-- ALMACENAMIENTO -->
+      <!-- =================================
+      SUBCATEGORÍAS
+      ================================= -->
 
-      <div class="filter-control">
-
-        <label for="storageFilter">
-          Almacenamiento
-        </label>
-
-        <select id="storageFilter">
-
-          <option value="Todos">
-            Todos
-          </option>
-
-          <option value="64GB">
-            64GB
-          </option>
-
-          <option value="128GB">
-            128GB
-          </option>
-
-          <option value="256GB">
-            256GB
-          </option>
-
-          <option value="512GB">
-            512GB
-          </option>
-
-          <option value="1TB">
-            1TB
-          </option>
-
-        </select>
-
+      <div
+        class="secondary-filters hidden"
+        id="secondaryFilters"
+      >
       </div>
 
 
-      <!-- ORDENAR -->
+      <!-- =================================
+      FILTROS AVANZADOS
+      ================================= -->
 
-      <div class="filter-control">
-
-        <label for="sortFilter">
-          Ordenar
-        </label>
-
-        <select id="sortFilter">
-
-          <option value="default">
-            Recomendado
-          </option>
-
-          <option value="price-low">
-            Menor a mayor
-          </option>
-
-          <option value="price-high">
-            Mayor a menor
-          </option>
-
-        </select>
-
-      </div>
+      <div class="advanced-filters">
 
 
-      <!-- VISTA -->
+        <!-- ESTADO -->
 
-      <div class="view-control">
+        <div class="filter-control">
 
-        <span class="view-label">
-          Vista
-        </span>
+          <label for="statusFilter">
+            Estado
+          </label>
 
-        <div class="view-buttons">
+          <select id="statusFilter">
 
-          <button
-            id="gridViewBtn"
-            class="view-btn active"
-            type="button"
-            aria-label="Vista cuadrícula"
-            title="Vista cuadrícula"
-          >
-            ▦
-          </button>
+            <option value="Todos">
+              Todos
+            </option>
 
-          <button
-            id="listViewBtn"
-            class="view-btn"
-            type="button"
-            aria-label="Vista lista"
-            title="Vista lista"
-          >
-            ☰
-          </button>
+            <option value="Nuevo">
+              Nuevo
+            </option>
+
+            <option value="Semi Nuevo">
+              Semi Nuevo
+            </option>
+
+            <option value="Usado">
+              Usado
+            </option>
+
+          </select>
 
         </div>
 
+
+        <!-- ALMACENAMIENTO -->
+
+        <div class="filter-control">
+
+          <label for="storageFilter">
+            Almacenamiento
+          </label>
+
+          <select id="storageFilter">
+
+            <option value="Todos">
+              Todos
+            </option>
+
+            <option value="64GB">
+              64GB
+            </option>
+
+            <option value="128GB">
+              128GB
+            </option>
+
+            <option value="256GB">
+              256GB
+            </option>
+
+            <option value="512GB">
+              512GB
+            </option>
+
+            <option value="1TB">
+              1TB
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- ORDEN -->
+
+        <div class="filter-control">
+
+          <label for="sortFilter">
+            Ordenar
+          </label>
+
+          <select id="sortFilter">
+
+            <option value="default">
+              Recomendado
+            </option>
+
+            <option value="price-low">
+              Menor a mayor
+            </option>
+
+            <option value="price-high">
+              Mayor a menor
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- VISTA -->
+
+        <div class="view-control">
+
+          <span class="control-label">
+            Vista
+          </span>
+
+          <div class="view-switch">
+
+            <button
+              class="view-btn active"
+              id="gridViewBtn"
+              type="button"
+              aria-label="Vista cuadrícula"
+            >
+              ▦
+            </button>
+
+            <button
+              class="view-btn"
+              id="listViewBtn"
+              type="button"
+              aria-label="Vista lista"
+            >
+              ☰
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- COMPARTIR -->
+
+        <button
+          class="main-action-btn"
+          id="shareBtn"
+          type="button"
+        >
+          Compartir
+        </button>
+
+
+        <!-- LIMPIAR -->
+
+        <button
+          class="secondary-action-btn"
+          id="clearAllFilters"
+          type="button"
+        >
+          Limpiar filtros
+        </button>
+
       </div>
 
-
-      <!-- COMPARTIR -->
-
-      <button
-        id="shareBtn"
-        class="action-filter-btn"
-        type="button"
-      >
-        Compartir
-      </button>
+    </section>
 
 
-      <!-- LIMPIAR -->
+    <!-- =================================
+    BREADCRUMB
+    ================================= -->
 
-      <button
-        id="clearAllFilters"
-        class="action-filter-btn secondary"
-        type="button"
-      >
-        Limpiar filtros
-      </button>
-
-    </div>
-
-  </section>
+    <nav
+      class="breadcrumb"
+      id="breadcrumb"
+      aria-label="Ruta actual"
+    >
+    </nav>
 
 
-  <!-- BREADCRUMB -->
+    <!-- =================================
+    INFORMACIÓN CATÁLOGO
+    ================================= -->
 
-  <nav
-    id="breadcrumb"
-    class="breadcrumb"
-    aria-label="Ruta actual"
-  >
-  </nav>
-
-
-  <!-- INFORMACIÓN CATÁLOGO -->
-
-  <section class="catalog-info">
-
-    <div>
+    <section class="catalog-info">
 
       <h2 id="catalogTitle">
         Todos los equipos
@@ -339,81 +352,87 @@ CONTENIDO
         0 equipos encontrados
       </p>
 
-    </div>
-
-  </section>
+    </section>
 
 
-  <!-- MENSAJE INTELIGENTE -->
+    <!-- =================================
+    MENSAJE INTELIGENTE
+    ================================= -->
 
-  <section
-    id="smartMessage"
-    class="smart-message"
-  >
+    <section
+      class="smart-message"
+      id="smartMessage"
+    >
 
-    <div class="smart-message-icon">
-      !
-    </div>
+      <div class="smart-message-icon">
+        !
+      </div>
 
-    <div class="smart-message-content">
+      <div class="smart-message-content">
 
-      <h3 id="smartTitle">
-        Revisa tu búsqueda
+        <h3 id="smartTitle">
+          Revisa tu búsqueda
+        </h3>
+
+        <p id="smartText">
+        </p>
+
+        <button
+          class="smart-action"
+          id="smartAction"
+          type="button"
+        >
+          Ver categoría
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- =================================
+    PRODUCTOS
+    ================================= -->
+
+    <section
+      class="products-grid"
+      id="productsGrid"
+    >
+    </section>
+
+
+    <!-- =================================
+    SIN RESULTADOS
+    ================================= -->
+
+    <section
+      class="empty-state"
+      id="emptyState"
+    >
+
+      <div class="empty-icon">
+        ⌕
+      </div>
+
+      <h3 id="emptyTitle">
+        No encontramos equipos
       </h3>
 
-      <p id="smartText">
+      <p id="emptyMessage">
+        Prueba cambiando tu búsqueda o los filtros.
       </p>
 
       <button
-        id="smartAction"
-        class="smart-action"
+        class="reset-btn"
+        id="resetBtn"
         type="button"
       >
-        Ver categoría
+        Volver a inicio
       </button>
 
-    </div>
+    </section>
 
-  </section>
-
-
-  <!-- PRODUCTOS -->
-
-  <section
-    id="productsGrid"
-    class="products-grid"
-  >
-  </section>
-
-
-  <!-- SIN RESULTADOS -->
-
-  <section
-    id="emptyState"
-    class="empty-state"
-  >
-
-    <div class="empty-icon">
-      ⌕
-    </div>
-
-    <h3 id="emptyTitle">
-      No encontramos equipos
-    </h3>
-
-    <p id="emptyMessage">
-      Prueba buscando otro modelo.
-    </p>
-
-    <button
-      id="resetBtn"
-      class="reset-btn"
-      type="button"
-    >
-      Volver a inicio
-    </button>
-
-  </section>
+  </div>
 
 </main>
 
@@ -435,11 +454,13 @@ FOOTER
 </footer>
 
 
-<!-- VOLVER ARRIBA -->
+<!-- =================================
+VOLVER ARRIBA
+================================= -->
 
 <button
-  id="backToTop"
   class="back-to-top"
+  id="backToTop"
   type="button"
   aria-label="Volver arriba"
 >
@@ -447,11 +468,13 @@ FOOTER
 </button>
 
 
-<!-- TOAST -->
+<!-- =================================
+TOAST
+================================= -->
 
 <div
-  id="toast"
   class="toast"
+  id="toast"
 >
 </div>
 
